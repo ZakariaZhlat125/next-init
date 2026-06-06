@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact // NEXUS_SAAS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ffb4ab",
+                      "surface-container": "#1e2020",
+                      "surface-container-lowest": "#0c0f0f",
+                      "on-tertiary-container": "#605e69",
+                      "secondary-container": "#d05bff",
+                      "inverse-surface": "#e2e2e2",
+                      "surface-bright": "#38393a",
+                      "primary-container": "#00f2ff",
+                      "tertiary": "#f9f6ff",
+                      "outline": "#849495",
+                      "on-secondary-container": "#480063",
+                      "background": "#121414",
+                      "error-container": "#93000a",
+                      "tertiary-fixed": "#e4e1ed",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary": "#302f39",
+                      "on-secondary-fixed": "#320046",
+                      "on-tertiary-fixed": "#1b1b23",
+                      "primary-fixed": "#74f5ff",
+                      "surface-container-highest": "#333535",
+                      "primary-fixed-dim": "#00dbe7",
+                      "on-background": "#e2e2e2",
+                      "on-primary-fixed-variant": "#004f54",
+                      "on-primary-container": "#006a71",
+                      "outline-variant": "#3a494b",
+                      "secondary-fixed-dim": "#ecb1ff",
+                      "tertiary-fixed-dim": "#c8c5d1",
+                      "surface-variant": "#333535",
+                      "primary": "#e1fdff",
+                      "surface-container-high": "#282a2b",
+                      "surface": "#121414",
+                      "tertiary-container": "#dcd9e5",
+                      "on-secondary-fixed-variant": "#75009e",
+                      "on-secondary": "#520070",
+                      "inverse-on-surface": "#2f3131",
+                      "surface-dim": "#121414",
+                      "secondary-fixed": "#f9d8ff",
+                      "inverse-primary": "#00696f",
+                      "on-primary": "#00363a",
+                      "on-surface": "#e2e2e2",
+                      "surface-container-low": "#1a1c1c",
+                      "secondary": "#ecb1ff",
+                      "on-error": "#690005",
+                      "surface-tint": "#00dbe7",
+                      "on-surface-variant": "#b9cacb",
+                      "on-primary-fixed": "#002022",
+                      "on-tertiary-fixed-variant": "#47464f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "base": "8px",
+                      "lg": "48px",
+                      "sm": "12px",
+                      "margin": "32px",
+                      "md": "24px",
+                      "xl": "80px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": ["Space Grotesk"],
+                      "label-caps": ["Space Mono"],
+                      "body-md": ["Hanken Grotesk"],
+                      "headline-md": ["Space Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "display-lg": ["Space Grotesk"],
+                      "code-sm": ["Space Mono"]
+              },
+              "fontSize": {
+                      "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "code-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(10, 10, 18, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid;
+            border-image-source: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,242,255,0.4) 100%);
+            border-image-slice: 1;
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);
+        }
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+        }
+        .tech-input {
+            background: rgba(255, 255, 255, 0.02);
+            border: none;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .tech-input:focus {
+            outline: none;
+            border-bottom-color: #00f2ff;
+            background: rgba(0, 242, 255, 0.05);
+            box-shadow: inset 0 -20px 20px -20px rgba(0, 242, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden selection:bg-primary-container selection:text-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-[0_0_20px_rgba(0,242,255,0.15)] flex justify-between items-center px-gutter py-4 max-w-full">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-container text-[24px]">terminal</span>
+<span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-primary-container drop-shadow-[0_0_10px_rgba(0,242,255,0.5)]">NEXUS_SAAS</span>
+</div>
+<button class="text-primary-container hover:text-primary-container hover:bg-primary-container/10 transition-all duration-300 p-2 rounded">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<div class="flex flex-1 pt-[80px]"> <!-- pt offsets fixed header -->
+<!-- NavigationDrawer (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-80px)] w-80 border-r border-white/10 shadow-[10px_0_30px_rgba(0,0,0,0.5)] bg-surface-container-lowest/90 backdrop-blur-2xl sticky top-[80px]">
+<div class="px-6 py-8">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">SYSTEM_MENU</span>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-4">
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings_suggest</span>
+<span class="font-label-caps text-label-caps">Services</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="font-label-caps text-label-caps">Solutions</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">info</span>
+<span class="font-label-caps text-label-caps">About Us</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-label-caps text-label-caps">Our Vision</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps">Team</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-caps text-label-caps">Case Studies</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-caps text-label-caps">Testimonials</span>
+</a>
+<!-- ACTIVE ITEM -->
+<a class="flex items-center gap-md bg-primary-container/20 text-primary-container border-l-4 border-primary-container px-6 py-4 rounded-r-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">alternate_email</span>
+<span class="font-label-caps text-label-caps font-bold">Contact</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full bg-grid relative min-h-screen">
+<!-- Decorative atmospheric glow -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-96 bg-primary-container/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-gutter py-xl relative z-10">
+<header class="mb-lg">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-sm">Initialize Contact</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Establish a direct connection with our core network. Submit your protocol parameters below or utilize terminal access for immediate routing.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Contact Form Area -->
+<div class="lg:col-span-7">
+<div class="glass-panel rounded-xl p-md md:p-margin neon-glow">
+<form class="flex flex-col gap-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-primary-container uppercase">Identifier [Name]</label>
+<input class="tech-input font-code-sm text-code-sm text-on-surface w-full p-sm rounded-t" placeholder="Enter designating string" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-primary-container uppercase">Relay Address [Email]</label>
+<input class="tech-input font-code-sm text-code-sm text-on-surface w-full p-sm rounded-t" placeholder="sys@network.node" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-primary-container uppercase">Transmission Node [Subject]</label>
+<input class="tech-input font-code-sm text-code-sm text-on-surface w-full p-sm rounded-t" placeholder="Define transmission intent" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-primary-container uppercase">Data Payload [Message]</label>
+<textarea class="tech-input font-code-sm text-code-sm text-on-surface w-full p-sm rounded-t resize-none" placeholder="Input raw data..." rows="5"></textarea>
+</div>
+<div class="pt-sm">
+<button class="bg-primary-container text-black font-headline-md text-headline-md px-margin py-sm rounded flex items-center justify-center gap-sm hover:shadow-[0_0_20px_rgba(0,242,255,0.4)] hover:brightness-110 transition-all w-full md:w-auto" type="button">
+<span class="material-symbols-outlined">send</span>
+                                        Submit Protocol
+                                    </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Info & Map Area -->
+<div class="lg:col-span-5 flex flex-col gap-md">
+<!-- Terminal Access Card -->
+<div class="glass-panel rounded-xl p-md border-l-4 border-l-secondary-container">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary-container">code</span>
+                                Terminal Access
+                            </h3>
+<div class="bg-black/50 p-sm rounded font-code-sm text-code-sm text-secondary-fixed-dim border border-white/5 mb-sm">
+                                &gt; ping nexus_hq<br/>
+                                &gt; routing standard inquiries...<br/>
+<span class="text-primary-container">support@nexus-saas.net</span>
+</div>
+<div class="bg-black/50 p-sm rounded font-code-sm text-code-sm text-secondary-fixed-dim border border-white/5">
+                                &gt; init voice_protocol<br/>
+                                &gt; establishing secure line...<br/>
+<span class="text-primary-container">+1 (888) 010-1101</span>
+</div>
+</div>
+<!-- Map Card -->
+<div class="glass-panel rounded-xl p-md flex-1 flex flex-col relative overflow-hidden group">
+<div class="absolute inset-0 bg-black/40 z-10 pointer-events-none group-hover:bg-black/20 transition-all"></div>
+<div class="relative z-20 mb-auto">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm drop-shadow-md">
+<span class="material-symbols-outlined text-primary-container">share_location</span>
+                                    Physical Nodes
+                                </h3>
+<p class="font-label-caps text-label-caps text-primary-container uppercase mt-xs drop-shadow-md">Primary Server Location</p>
+</div>
+<!-- Placeholder for futuristic Map UI -->
+<div class="absolute inset-0 z-0 h-full w-full">
+<img alt="Futuristic map overlay" class="object-cover w-full h-full opacity-60 mix-blend-screen filter sepia-[0.3] hue-rotate-180 brightness-75" data-alt="A highly detailed, futuristic digital map interface glowing with cyan and purple neon lines against a deep black void background. The aesthetic is pure cyberpunk glassmorphism, featuring intricate data grids, floating semi-transparent UI overlays, and pulsing network nodes indicating global server locations. The lighting is dark and moody, punctuated by sharp, high-contrast technological highlights." data-location="Tokyo, Japan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD70onY1acVReO0E7SUGpi-j8vYIIgYBtZ0Dgbe7ym6bjMmrFYZZsWH2-B4jOSBAMdBMT7AtvaxDMjaLJ_k8l7nclKbO9fAf11TNfkjfrnOr7uePHfiQtSX62HxOBsAGZOq8sv3c6lS2woN-jkRz5C6rUaAJ1wGiv4H91Uk9rmShn1pD_vvP1IGe-Wybsv9O4SP-1N7929ECXUzJs8esjpVtaWyyeqKFHRc5rOWhGlvx-mLH7dw38Pfv-mlrjyg-R26cam5l4Qi57jr"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-xl px-gutter border-t border-outline-variant bg-surface-container-lowest mt-xl relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md max-w-7xl mx-auto items-center">
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary-container col-span-1 md:col-span-2">
+                        © 2024 NEXUS_SAAS // NEURAL_NET_READY
+                    </div>
+<div class="col-span-1 md:col-span-2 flex flex-wrap gap-md md:justify-end">
+<a class="font-code-sm text-code-sm text-on-tertiary-container hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-code-sm text-code-sm text-on-tertiary-container hover:text-primary transition-colors" href="#">Security Core</a>
+<a class="font-code-sm text-code-sm text-on-tertiary-container hover:text-primary transition-colors" href="#">Terminal Access</a>
+<a class="font-code-sm text-code-sm text-on-tertiary-container hover:text-primary transition-colors" href="#">Status</a>
+</div>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

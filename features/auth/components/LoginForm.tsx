@@ -10,7 +10,7 @@ import { useAuth } from '@/lib/hooks/useAuth';
 import { Button } from '@/components/ui/Button';
 import { RHFInput } from '@/components/forms/RHFInput';
 import { FormContainer } from '@/components/forms/FormContainer';
-import { AuthLayout } from '@/features/Auth/AuthLayout';
+import { AuthLayout } from '@/features/auth/components/AuthLayout';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { ArrowRightOutlined, StarOutlined } from '@ant-design/icons';

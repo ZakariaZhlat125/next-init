@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NexusSaaS | We Code the Future</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1a1c1c",
+                        "on-surface": "#e2e2e2",
+                        "outline": "#849495",
+                        "tertiary-fixed-dim": "#c8c5d1",
+                        "primary-container": "#00f2ff",
+                        "primary": "#e1fdff",
+                        "surface-variant": "#333535",
+                        "secondary-container": "#d05bff",
+                        "primary-fixed": "#74f5ff",
+                        "on-primary": "#00363a",
+                        "on-primary-container": "#006a71",
+                        "secondary": "#ecb1ff",
+                        "on-secondary-fixed-variant": "#75009e",
+                        "on-secondary-container": "#480063",
+                        "outline-variant": "#3a494b",
+                        "on-tertiary-container": "#605e69",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-tint": "#00dbe7",
+                        "on-secondary-fixed": "#320046",
+                        "on-primary-fixed-variant": "#004f54",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-tertiary-fixed-variant": "#47464f",
+                        "surface-dim": "#121414",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#f9d8ff",
+                        "on-primary-fixed": "#002022",
+                        "surface": "#121414",
+                        "on-surface-variant": "#b9cacb",
+                        "on-secondary": "#520070",
+                        "on-error": "#690005",
+                        "background": "#121414",
+                        "surface-container-high": "#282a2b",
+                        "primary-fixed-dim": "#00dbe7",
+                        "inverse-on-surface": "#2f3131",
+                        "surface-bright": "#38393a",
+                        "tertiary": "#f9f6ff",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#e4e1ed",
+                        "on-tertiary-fixed": "#1b1b23",
+                        "surface-container": "#1e2020",
+                        "tertiary-container": "#dcd9e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xs": "4px",
+                        "margin": "32px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Space Mono"],
+                        "code-sm": ["Space Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "code-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0c0f0f;
+            background-image: radial-gradient(circle at 2px 2px, rgba(0, 242, 255, 0.02) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+        .glass-panel {
+            background: rgba(26, 28, 28, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 242, 255, 0.4), transparent);
+        }
+        .neon-glow {
+            filter: drop-shadow(0 0 8px rgba(0, 242, 255, 0.6));
+        }
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0, 242, 255, 0.1),
+                rgba(0, 242, 255, 0.1) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin py-base max-w-screen-2xl mx-auto bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/20 dark:border-white/20 shadow-[0_0_20px_rgba(0,242,255,0.15)]">
+<div class="flex items-center gap-sm">
+<span class="font-display-lg text-display-lg font-bold tracking-tighter text-primary-container dark:text-primary-container drop-shadow-[0_0_8px_rgba(0,242,255,0.8)]">NexusSaaS</span>
+</div>
+<div class="hidden md:flex items-center gap-md">
+<a class="font-label-caps text-label-caps text-on-surface/70 dark:text-on-surface/70 hover:text-primary-container transition-colors" href="#">Services</a>
+<a class="font-label-caps text-label-caps text-on-surface/70 dark:text-on-surface/70 hover:text-primary-container transition-colors" href="#">Solutions</a>
+<a class="font-label-caps text-label-caps text-primary-container dark:text-primary-container border-b-2 border-primary-container pb-1" href="#">Vision</a>
+<a class="font-label-caps text-label-caps text-on-surface/70 dark:text-on-surface/70 hover:text-primary-container transition-colors" href="#">Team</a>
+<a class="font-label-caps text-label-caps text-on-surface/70 dark:text-on-surface/70 hover:text-primary-container transition-colors" href="#">Case Studies</a>
+</div>
+<div class="flex items-center gap-base">
+<button class="material-symbols-outlined p-base text-on-surface hover:bg-white/10 transition-all rounded-full">search</button>
+<button class="bg-primary-container text-on-primary-container px-md py-base font-label-caps text-label-caps hover:scale-95 transition-transform duration-200">Contact</button>
+</div>
+</nav>
+<main class="pt-xl min-h-screen">
+<!-- Hero Section -->
+<section class="relative px-margin py-xl flex flex-col items-center justify-center text-center overflow-hidden">
+<div class="absolute -z-10 w-full h-full">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-container/5 rounded-full blur-[120px]"></div>
+</div>
+<div class="mb-base flex items-center gap-xs">
+<span class="w-2 h-2 bg-primary-container rounded-full animate-pulse shadow-[0_0_8px_#00f2ff]"></span>
+<span class="font-label-caps text-label-caps text-primary-container tracking-widest uppercase">Protocol Active: 2024.09.12</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-[80px] leading-tight mb-md max-w-4xl mx-auto">
+                We <span class="text-primary-container italic neon-glow">Code</span> the Future
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-lg">
+                NexusSaaS is a decentralized engineering collective forging the next era of high-frequency digital infrastructure. We don't just build software; we architect the protocols of tomorrow.
+            </p>
+<div class="flex gap-md">
+<button class="px-lg py-md bg-primary-container text-on-primary-container font-label-caps text-label-caps hover:shadow-[0_0_20px_rgba(0,242,255,0.4)] transition-all">Download Manifesto</button>
+<button class="px-lg py-md border border-primary-container text-primary-container font-label-caps text-label-caps hover:bg-primary-container/10 transition-all">View Github</button>
+</div>
+</section>
+<!-- Mission Status Panel & Image -->
+<section class="px-margin py-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter max-w-screen-2xl mx-auto">
+<div class="lg:col-span-4 space-y-gutter">
+<div class="glass-panel p-md rounded-xl">
+<h3 class="font-label-caps text-label-caps text-primary-container mb-md">MISSION_STATUS</h3>
+<div class="space-y-base">
+<div class="flex justify-between items-center">
+<span class="font-code-sm text-code-sm opacity-60">System Integrity</span>
+<span class="font-code-sm text-code-sm text-primary-container">99.98%</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[99.98%] shadow-[0_0_8px_#00f2ff]"></div>
+</div>
+<div class="flex justify-between items-center pt-xs">
+<span class="font-code-sm text-code-sm opacity-60">Node Connectivity</span>
+<span class="font-code-sm text-code-sm text-secondary">Active</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%] shadow-[0_0_8px_#d05bff]"></div>
+</div>
+</div>
+<div class="mt-lg pt-base border-t border-white/5">
+<div class="flex gap-sm items-center">
+<span class="material-symbols-outlined text-primary-container">security</span>
+<p class="font-body-md text-body-md text-on-surface-variant">Zero-knowledge proof architecture implemented across all tiers.</p>
+</div>
+</div>
+</div>
+<div class="glass-panel p-md rounded-xl hazard-stripe border-primary-container/20">
+<h3 class="font-label-caps text-label-caps text-on-surface mb-xs">URGENT_UPDATE</h3>
+<p class="font-code-sm text-code-sm text-on-surface-variant">Expansion of the Nexus Grid to include Layer 3 synthetic assets is now 72% complete. Anticipate full synchronization by Q4.</p>
+</div>
+</div>
+<div class="lg:col-span-8 h-[500px] rounded-xl overflow-hidden glass-panel">
+<img class="w-full h-full object-cover opacity-80 mix-blend-screen" data-alt="A sprawling futuristic laboratory filled with holographic data displays and semi-transparent server racks glowing in electric cyan and neon purple. The atmosphere is dense with digital energy, featuring a sophisticated glassmorphism aesthetic and sharp geometric architectural lines. Soft cinematic lighting highlights the deep obsidian textures of the floors and walls, creating a high-tech sanctuary for digital innovation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU9kXV2fMYUNpaN-ORz1v3wb6AzRy9oqfFu8j9kqcwY8uLxeniG_QLvIZnbsSVhXCh_7wxcexRyeIxA1kMGUtpWu49w90AeqOauetRjdGzfTmzQJw1Z_piA4RFFExW-pES7FCkgNBXCFiC8t9YgTqpQVmFtvTrya2_cFlm_UhaEQCroqTutEF6KCYsXzLBc_o5B1g-JAThq-V8s5lwvHKz4RTs8cAq0TjbTA1WaDioJdrxrH0hWjlU7mSiVx-j21m6KfPc3ZApFGlg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<div class="bg-surface-container-lowest/80 backdrop-blur-md p-md border border-white/10 inline-block">
+<h4 class="font-headline-md text-headline-md mb-xs">Nexus Forge 01</h4>
+<p class="font-label-caps text-label-caps text-primary-container">Primary R&amp;D Facility // Location: [REDACTED]</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Vision Timeline -->
+<section class="px-margin py-xl max-w-screen-2xl mx-auto">
+<div class="mb-lg">
+<h2 class="font-display-lg text-display-lg mb-base">Vision Timeline</h2>
+<div class="h-1 w-24 bg-primary-container shadow-[0_0_10px_#00f2ff]"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Step 1 -->
+<div class="relative group">
+<div class="absolute -top-6 -left-4 font-display-lg text-[64px] text-primary-container/10 font-bold group-hover:text-primary-container/20 transition-colors">01</div>
+<div class="glass-panel p-lg rounded-xl h-full flex flex-col hover:border-primary-container/50 transition-colors duration-500">
+<span class="font-label-caps text-label-caps text-primary-container mb-md">PHASE_INITIATION</span>
+<h4 class="font-headline-md text-headline-md mb-md">The Singularity Engine</h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">
+                            Launching our proprietary core that facilitates seamless cross-chain communication with sub-millisecond latency. 
+                        </p>
+<div class="mt-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-code-sm text-code-sm text-primary-container">DEPLOYED</span>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative group">
+<div class="absolute -top-6 -left-4 font-display-lg text-[64px] text-primary-container/10 font-bold group-hover:text-primary-container/20 transition-colors">02</div>
+<div class="glass-panel p-lg rounded-xl h-full flex flex-col border-secondary/20 hover:border-secondary/50 transition-colors duration-500">
+<span class="font-label-caps text-label-caps text-secondary mb-md">PHASE_EXPANSION</span>
+<h4 class="font-headline-md text-headline-md mb-md">Neural Interface V1</h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">
+                            Introduction of AI-driven smart contracts that self-optimize based on real-time network congestion and gas market dynamics.
+                        </p>
+<div class="mt-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary animate-pulse">pending</span>
+<span class="font-code-sm text-code-sm text-secondary">PROCESSING</span>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative group">
+<div class="absolute -top-6 -left-4 font-display-lg text-[64px] text-primary-container/10 font-bold group-hover:text-primary-container/20 transition-colors">03</div>
+<div class="glass-panel p-lg rounded-xl h-full flex flex-col opacity-60 hover:opacity-100 transition-opacity duration-500">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-md">PHASE_OMNIPRESENCE</span>
+<h4 class="font-headline-md text-headline-md mb-md">The Global Ledger</h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">
+                            Achieving a truly borderless financial ecosystem where liquidity is universal and identities are sovereign.
+                        </p>
+<div class="mt-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant">lock_clock</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">STAGED_FOR_2026</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Data Section -->
+<section class="px-margin py-xl bg-surface-container-lowest/50 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary-container/30 to-transparent"></div>
+<div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-xl">
+<div class="text-center">
+<div class="font-display-lg text-display-lg text-primary-container mb-xs" id="stat-1">128</div>
+<div class="font-label-caps text-label-caps opacity-60">NODES_ONLINE</div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-display-lg text-primary-container mb-xs" id="stat-2">0.04</div>
+<div class="font-label-caps text-label-caps opacity-60">AVG_LATENCY_MS</div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-display-lg text-primary-container mb-xs" id="stat-3">14k</div>
+<div class="font-label-caps text-label-caps opacity-60">TPS_PEAK</div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-display-lg text-primary-container mb-xs" id="stat-4">∞</div>
+<div class="font-label-caps text-label-caps opacity-60">SCALABILITY</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin grid grid-cols-1 md:grid-cols-4 gap-gutter bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/10 dark:border-white/10">
+<div class="md:col-span-1">
+<span class="font-headline-md text-headline-md font-bold text-secondary dark:text-secondary mb-base block">NexusSaaS</span>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Pioneering the future of SaaS through neon-lit innovation.</p>
+<div class="flex gap-base">
+<span class="material-symbols-outlined text-primary-container cursor-pointer hover:scale-110 transition-transform">public</span>
+<span class="material-symbols-outlined text-primary-container cursor-pointer hover:scale-110 transition-transform">code</span>
+<span class="material-symbols-outlined text-primary-container cursor-pointer hover:scale-110 transition-transform">terminal</span>
+</div>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-secondary-fixed-dim mb-base">PROTOCOL</h5>
+<ul class="space-y-base">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors hover:translate-x-1 inline-block transform transition-transform" href="#">Whitepaper</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors hover:translate-x-1 inline-block transform transition-transform" href="#">Documentation</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors hover:translate-x-1 inline-block transform transition-transform" href="#">Network Status</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-secondary-fixed-dim mb-base">RESOURCES</h5>
+<ul class="space-y-base">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors hover:translate-x-1 inline-block transform transition-transform" href="#">Privacy</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors hover:translate-x-1 inline-block transform transition-transform" href="#">Terms</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors hover:translate-x-1 inline-block transform transition-transform" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-secondary-fixed-dim mb-base">SECURITY</h5>
+<div class="glass-panel p-base rounded-lg border-secondary/20">
+<p class="font-code-sm text-code-sm text-on-surface mb-xs">End-to-end encryption active.</p>
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full animate-pulse"></span>
+<span class="font-label-caps text-[10px] text-secondary uppercase">Verified Security Node</span>
+</div>
+</div>
+<p class="mt-md font-label-caps text-[10px] opacity-40">© 2024 NexusSaaS Protocol. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Subtle micro-interaction for the stats
+        function animateValue(obj, start, end, duration, suffix = "") {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateValue(document.getElementById("stat-1"), 0, 128, 2000);
+                    animateValue(document.getElementById("stat-3"), 0, 14, 2000, "k");
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.getElementById("stat-1"));
+
+        // Mouse follow effect for the hero glow
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.absolute.-z-10 div');
+            if (glow) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 50;
+                const y = (e.clientY / window.innerHeight - 0.5) * 50;
+                glow.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+            }
+        });
+    </script>
+</body></html>

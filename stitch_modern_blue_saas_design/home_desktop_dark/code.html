@@ -1,0 +1,737 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NexusSaaS | Neon Protocol</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#520070",
+              outline: "#849495",
+              "on-background": "#e2e2e2",
+              "tertiary-fixed-dim": "#c8c5d1",
+              "on-error-container": "#ffdad6",
+              "inverse-on-surface": "#2f3131",
+              "on-primary-fixed": "#002022",
+              "on-tertiary-fixed": "#1b1b23",
+              surface: "#121414",
+              "on-secondary-fixed-variant": "#75009e",
+              "surface-bright": "#38393a",
+              "on-tertiary": "#302f39",
+              "surface-container-lowest": "#0c0f0f",
+              "on-tertiary-fixed-variant": "#47464f",
+              "surface-tint": "#00dbe7",
+              "on-surface": "#e2e2e2",
+              "secondary-fixed": "#f9d8ff",
+              "on-secondary-container": "#480063",
+              tertiary: "#f9f6ff",
+              "on-primary": "#00363a",
+              "error-container": "#93000a",
+              "on-primary-fixed-variant": "#004f54",
+              "outline-variant": "#3a494b",
+              "on-primary-container": "#006a71",
+              "on-tertiary-container": "#605e69",
+              "surface-container": "#1e2020",
+              "primary-container": "#00f2ff",
+              "surface-container-low": "#1a1c1c",
+              "inverse-primary": "#00696f",
+              primary: "#e1fdff",
+              "tertiary-fixed": "#e4e1ed",
+              background: "#121414",
+              "surface-container-high": "#282a2b",
+              "surface-container-highest": "#333535",
+              "secondary-fixed-dim": "#ecb1ff",
+              "secondary-container": "#d05bff",
+              "on-error": "#690005",
+              "inverse-surface": "#e2e2e2",
+              "surface-dim": "#121414",
+              "tertiary-container": "#dcd9e5",
+              "surface-variant": "#333535",
+              "on-surface-variant": "#b9cacb",
+              "primary-fixed-dim": "#00dbe7",
+              "primary-fixed": "#74f5ff",
+              error: "#ffb4ab",
+              "on-secondary-fixed": "#320046",
+              secondary: "#ecb1ff",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              xs: "4px",
+              margin: "32px",
+              lg: "48px",
+              gutter: "24px",
+              xl: "80px",
+              sm: "12px",
+              md: "24px",
+              base: "8px",
+            },
+            fontFamily: {
+              "body-md": ["Hanken Grotesk"],
+              "headline-md": ["Space Grotesk"],
+              "display-lg-mobile": ["Space Grotesk"],
+              "label-caps": ["Space Mono"],
+              "body-lg": ["Hanken Grotesk"],
+              "display-lg": ["Space Grotesk"],
+              "code-sm": ["Space Mono"],
+            },
+            fontSize: {
+              "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+              "display-lg-mobile": [
+                "32px",
+                { lineHeight: "1.2", fontWeight: "700" },
+              ],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "1.0",
+                  letterSpacing: "0.1em",
+                  fontWeight: "500",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "code-sm": ["13px", { lineHeight: "1.4", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #0a0a12;
+        background-image:
+          radial-gradient(
+            circle at 50% 50%,
+            rgba(0, 219, 231, 0.05) 0%,
+            transparent 50%
+          ),
+          linear-gradient(rgba(0, 219, 231, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 219, 231, 0.02) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          40px 40px,
+          40px 40px;
+      }
+      .glass-panel {
+        background: rgba(18, 20, 20, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(132, 148, 149, 0.2);
+      }
+      .neon-glow-cyan {
+        box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+      }
+      .neon-text-cyan {
+        text-shadow: 0 0 8px rgba(0, 242, 255, 0.6);
+      }
+      .terminal-scroll::-webkit-scrollbar {
+        width: 4px;
+      }
+      .terminal-scroll::-webkit-scrollbar-thumb {
+        background: #00dbe7;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body class="text-on-background font-body-md overflow-x-hidden">
+    <div class="relative flex min-h-screen w-full flex-col group/design-root">
+      <div class="layout-container flex h-full grow flex-col">
+        <!-- Navigation Bar -->
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-outline-variant px-10 py-3 glass-panel sticky top-0 z-50"
+        >
+          <div class="flex items-center gap-8">
+            <div class="flex items-center gap-4 text-primary-container">
+              <div class="size-6">
+                <svg
+                  fill="none"
+                  viewbox="0 0 48 48"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 6H42L36 24L42 42H6L12 24L6 6Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </div>
+              <h2
+                class="text-on-surface text-lg font-bold leading-tight tracking-[-0.015em] font-headline-md"
+              >
+                NexusSaaS
+              </h2>
+            </div>
+            <nav class="hidden lg:flex items-center gap-9">
+              <a
+                class="text-on-surface-variant text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+                href="#"
+                >Solutions</a
+              >
+              <a
+                class="text-on-surface-variant text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+                href="#"
+                >Architecture</a
+              >
+              <a
+                class="text-on-surface-variant text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+                href="#"
+                >API</a
+              >
+              <a
+                class="text-on-surface-variant text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+                href="#"
+                >Pricing</a
+              >
+            </nav>
+          </div>
+          <div class="flex flex-1 justify-end gap-6 items-center">
+            <label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+              <div
+                class="flex w-full flex-1 items-stretch rounded-lg h-full glass-panel"
+              >
+                <div
+                  class="text-primary-fixed-dim flex border-none items-center justify-center pl-4 rounded-l-lg"
+                  data-icon="search"
+                >
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-outline px-4 pl-2 text-sm font-normal leading-normal"
+                  placeholder="Search protocol..."
+                />
+              </div>
+            </label>
+            <button
+              class="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary-container text-on-primary-container text-sm font-bold tracking-[0.015em] hover:brightness-110 transition-all neon-glow-cyan"
+            >
+              <span class="truncate">Launch Terminal</span>
+            </button>
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-outline-variant"
+              data-alt="A sophisticated user profile avatar with a futuristic digital interface overlay, featuring subtle cyan circuit patterns and a high-tech biometric scan aesthetic in a dark cyberpunk environment."
+              style="
+                background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCj0WfVk0UNUUSgntpcjDrLdP4YiBOTHy8seWXoQeH6G-7-YHGIN0kV_6-H49BwVhurUie_LDESs5GJiPgG0_ZaxgC5rZ840SANXuJ-iGhmAnufNwtmnCRP5iJw7lVpe4tYhC9FdjxY_4VO-ZAh4JP_ii1Yjd-Q1avelEUkOd6dDc61FptTqw7hgrmoNkmj2F_l_dI0nVmCzQd9M8dizSUJbUs-Q2LSPdvFj8tApCahBSC0N_UwKHtqB0DIArK4OW7CSYGC9zmrnG0J&quot;);
+              "
+            ></div>
+          </div>
+        </header>
+        <main class="flex-1 flex flex-col items-center">
+          <!-- Hero Section -->
+          <section
+            class="max-w-[1280px] w-full px-6 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center"
+          >
+            <div class="flex flex-col gap-8">
+              <div class="flex flex-col gap-4">
+                <div
+                  class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary-container/30 bg-primary-container/10 text-primary-container w-fit"
+                >
+                  <span class="material-symbols-outlined text-[14px]"
+                    >bolt</span
+                  >
+                  <span class="text-label-caps uppercase"
+                    >Protocol v4.0 Active</span
+                  >
+                </div>
+                <h1 class="text-on-surface font-display-lg neon-text-cyan">
+                  Architecting the <br /><span class="text-primary-container"
+                    >Neural Future</span
+                  >
+                </h1>
+                <p class="text-on-surface-variant font-body-lg max-w-xl">
+                  Experience the Neon Protocol. Deploy glassmorphic terminal
+                  interfaces with real-time telemetry and 3D network clusters
+                  for hyper-scale operations.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-4">
+                <button
+                  class="flex min-w-[160px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary-container text-on-primary-container text-base font-bold transition-all hover:scale-105 neon-glow-cyan"
+                >
+                  Initialize Protocol
+                </button>
+                <button
+                  class="flex min-w-[160px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 border border-outline-variant bg-surface-container-low text-on-surface text-base font-bold hover:bg-surface-container-high transition-all"
+                >
+                  View Documentation
+                </button>
+              </div>
+              <div class="flex gap-8 border-t border-outline-variant pt-8">
+                <div class="flex flex-col">
+                  <span
+                    class="text-primary-container font-code-sm uppercase tracking-widest"
+                    >Latency</span
+                  >
+                  <span class="text-2xl font-bold font-headline-md"
+                    >0.002ms</span
+                  >
+                </div>
+                <div class="flex flex-col">
+                  <span
+                    class="text-secondary font-code-sm uppercase tracking-widest"
+                    >Entropy</span
+                  >
+                  <span class="text-2xl font-bold font-headline-md"
+                    >99.99%</span
+                  >
+                </div>
+                <div class="flex flex-col">
+                  <span
+                    class="text-primary-fixed-dim font-code-sm uppercase tracking-widest"
+                    >Throughput</span
+                  >
+                  <span class="text-2xl font-bold font-headline-md"
+                    >128 GB/s</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Glass Terminal Interface -->
+            <div class="relative group">
+              <div
+                class="absolute -inset-1 bg-gradient-to-r from-primary-container to-secondary rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000"
+              ></div>
+              <div
+                class="relative glass-panel rounded-xl overflow-hidden border border-white/10 flex flex-col aspect-video lg:aspect-square"
+              >
+                <div
+                  class="bg-surface-container-highest/50 px-4 py-2 border-b border-white/5 flex items-center justify-between"
+                >
+                  <div class="flex gap-1.5">
+                    <div class="size-2.5 rounded-full bg-red-500/50"></div>
+                    <div class="size-2.5 rounded-full bg-yellow-500/50"></div>
+                    <div class="size-2.5 rounded-full bg-green-500/50"></div>
+                  </div>
+                  <span class="text-label-caps text-on-surface-variant"
+                    >nexus_terminal_v4.exe</span
+                  >
+                  <span class="material-symbols-outlined text-sm text-outline"
+                    >settings</span
+                  >
+                </div>
+                <div
+                  class="flex-1 p-6 font-code-sm text-primary-container/80 terminal-scroll overflow-y-auto space-y-4"
+                >
+                  <div class="space-y-1">
+                    <p class="text-secondary">
+                      # Initializing Neural Cluster...
+                    </p>
+                    <p>&gt; System status: OPTIMAL</p>
+                    <p>&gt; Encryption: QUANTUM_LEVEL_7</p>
+                    <p>&gt; Node connection: SYDNEY_UPLINK_STABLE</p>
+                  </div>
+                  <div
+                    class="w-full h-48 bg-surface-container-lowest rounded-lg border border-primary-container/20 relative overflow-hidden"
+                  >
+                    <div
+                      class="absolute inset-0 opacity-40 bg-center bg-cover"
+                      data-alt="A detailed 3D visualization of a complex neural network cluster, glowing with vibrant cyan and purple neon light filaments connecting nodes in a dark void, with data telemetry overlays and a high-tech holographic aesthetic."
+                      style="
+                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuD6rhT3GYQFJOP60cPI3-5q0ywfbq6NDk9uFp9s8_zvXpc5hHKiVbPSkjSf6VZJwQJVy-LjcgfIZyQCy1cZjjdlntMcznZZjmI34NxLmwJEPO7AjMxyiLgzlww9MQe3z5VFIMrWSebgAuJ-tlWCxshvSWSXQQh-ZMM6Y1cHRIUZUg3S6jfKw7AJU7Y0jQFL4fcHIYV6M66341BYzKNPpVOEfXxBhTXyjipvGjQIXsFT5yOPwVPKJsEPJ0XfCre4dTFs0fhVJw3NKQ9-&quot;);
+                      "
+                    ></div>
+                    <div
+                      class="absolute bottom-2 left-2 flex gap-1 items-end h-8"
+                    >
+                      <div
+                        class="w-1 bg-primary-container/60 h-4 animate-pulse"
+                      ></div>
+                      <div class="w-1 bg-primary-container/60 h-6"></div>
+                      <div
+                        class="w-1 bg-primary-container/60 h-3 animate-pulse"
+                      ></div>
+                      <div class="w-1 bg-primary-container/60 h-5"></div>
+                      <div
+                        class="w-1 bg-primary-container/60 h-7 animate-pulse delay-75"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="p-3 bg-white/5 rounded border border-white/10">
+                      <p class="text-[10px] uppercase text-outline">
+                        Memory Heap
+                      </p>
+                      <p class="text-lg font-bold text-on-surface">4.82 TB</p>
+                    </div>
+                    <div class="p-3 bg-white/5 rounded border border-white/10">
+                      <p class="text-[10px] uppercase text-outline">
+                        Thread Count
+                      </p>
+                      <p class="text-lg font-bold text-on-surface">16,384</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- Capabilities Grid -->
+          <section class="max-w-[1280px] w-full px-6 py-20">
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"
+            >
+              <div class="max-w-2xl">
+                <h2
+                  class="text-on-surface font-headline-md mb-4 uppercase tracking-widest text-primary-container"
+                >
+                  Core Capabilities
+                </h2>
+                <p class="text-on-surface-variant font-body-lg">
+                  Our proprietary engine architecture leverages the latest in
+                  quantum computation and neural routing to provide unmatched
+                  scalability.
+                </p>
+              </div>
+              <a
+                class="text-primary-container flex items-center gap-2 hover:underline font-bold"
+                href="#"
+              >
+                View Full Specs
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <!-- NPU Card -->
+              <div
+                class="glass-panel p-8 rounded-xl flex flex-col gap-6 hover:border-primary-container/50 transition-all group"
+              >
+                <div
+                  class="size-14 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container border border-primary-container/20 group-hover:neon-glow-cyan"
+                >
+                  <span
+                    class="material-symbols-outlined text-3xl"
+                    data-weight="fill"
+                    >memory</span
+                  >
+                </div>
+                <div class="space-y-3">
+                  <h3
+                    class="text-xl font-bold font-headline-md text-on-surface"
+                  >
+                    Neural Processing Unit
+                  </h3>
+                  <p class="text-on-surface-variant font-body-md">
+                    Custom ASIC architecture designed specifically for
+                    large-scale synaptic computation and predictive modeling
+                    with sub-millisecond latency.
+                  </p>
+                </div>
+                <ul
+                  class="space-y-2 mt-auto pt-4 border-t border-outline-variant"
+                >
+                  <li class="flex items-center gap-2 text-sm text-outline">
+                    <span
+                      class="material-symbols-outlined text-primary-container text-xs"
+                      >check_circle</span
+                    >
+                    512 TFLOPS performance
+                  </li>
+                  <li class="flex items-center gap-2 text-sm text-outline">
+                    <span
+                      class="material-symbols-outlined text-primary-container text-xs"
+                      >check_circle</span
+                    >
+                    Dynamic load balancing
+                  </li>
+                </ul>
+              </div>
+              <!-- Quantum Security Card -->
+              <div
+                class="glass-panel p-8 rounded-xl flex flex-col gap-6 hover:border-secondary/50 transition-all group"
+              >
+                <div
+                  class="size-14 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary border border-secondary/20 group-hover:shadow-[0_0_15px_rgba(236,177,255,0.2)]"
+                >
+                  <span
+                    class="material-symbols-outlined text-3xl"
+                    data-weight="fill"
+                    >shield_locked</span
+                  >
+                </div>
+                <div class="space-y-3">
+                  <h3
+                    class="text-xl font-bold font-headline-md text-on-surface"
+                  >
+                    Quantum Security
+                  </h3>
+                  <p class="text-on-surface-variant font-body-md">
+                    End-to-end post-quantum cryptographic layers protecting your
+                    data against future decryption technologies and zero-day
+                    threats.
+                  </p>
+                </div>
+                <ul
+                  class="space-y-2 mt-auto pt-4 border-t border-outline-variant"
+                >
+                  <li class="flex items-center gap-2 text-sm text-outline">
+                    <span
+                      class="material-symbols-outlined text-secondary text-xs"
+                      >check_circle</span
+                    >
+                    Lattice-based encryption
+                  </li>
+                  <li class="flex items-center gap-2 text-sm text-outline">
+                    <span
+                      class="material-symbols-outlined text-secondary text-xs"
+                      >check_circle</span
+                    >
+                    Real-time threat detection
+                  </li>
+                </ul>
+              </div>
+              <!-- API Card -->
+              <div
+                class="glass-panel p-8 rounded-xl flex flex-col gap-6 hover:border-tertiary-fixed-dim/50 transition-all group"
+              >
+                <div
+                  class="size-14 rounded-lg bg-tertiary-fixed-dim/10 flex items-center justify-center text-tertiary-fixed-dim border border-tertiary-fixed-dim/20 group-hover:shadow-[0_0_15px_rgba(200,197,209,0.2)]"
+                >
+                  <span
+                    class="material-symbols-outlined text-3xl"
+                    data-weight="fill"
+                    >hub</span
+                  >
+                </div>
+                <div class="space-y-3">
+                  <h3
+                    class="text-xl font-bold font-headline-md text-on-surface"
+                  >
+                    Universal API
+                  </h3>
+                  <p class="text-on-surface-variant font-body-md">
+                    Unified interface for multi-cloud environments, supporting
+                    gRPC, GraphQL, and REST with automatic documentation
+                    generation.
+                  </p>
+                </div>
+                <ul
+                  class="space-y-2 mt-auto pt-4 border-t border-outline-variant"
+                >
+                  <li class="flex items-center gap-2 text-sm text-outline">
+                    <span
+                      class="material-symbols-outlined text-tertiary-fixed-dim text-xs"
+                      >check_circle</span
+                    >
+                    Cross-origin federation
+                  </li>
+                  <li class="flex items-center gap-2 text-sm text-outline">
+                    <span
+                      class="material-symbols-outlined text-tertiary-fixed-dim text-xs"
+                      >check_circle</span
+                    >
+                    Edge-native routing
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <!-- Interactive Map Section (Optional Atmospheric Element) -->
+          <section
+            class="w-full bg-surface-container-lowest/50 py-20 relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 opacity-10 mix-blend-screen pointer-events-none"
+              style="
+                background-image: radial-gradient(
+                  circle at 10% 20%,
+                  #00dbe7 0%,
+                  transparent 40%
+                );
+              "
+            ></div>
+            <div
+              class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-2 gap-16 items-center"
+            >
+              <div
+                class="relative rounded-2xl overflow-hidden glass-panel border border-white/5 aspect-video"
+                data-location="San Francisco"
+                style=""
+              >
+                <div
+                  class="absolute inset-0 grayscale contrast-125 opacity-40 mix-blend-overlay"
+                >
+                  <img
+                    class="w-full h-full object-cover"
+                    data-alt="A stylized digital map of a futuristic city with glowing neon blue traffic flows and purple data nodes highlighting server locations. The map has a high-tech military HUD overlay with coordinate grids and scanning circles, fitting a cyberpunk aesthetic."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjYpj8OtwWuYCWQHtXnfRTDS7ZZbZfoAIfWiJoygsztBEzAOzxFCPILlMO6lcBs1L0m6J-QrEoUT0JTQG9qjo0pTvYzVHpYIr3-V8cHM2kLCwaRckGkgw1rH0fLX54U_2JmRASMUT_p81qYA_8PMljO2vDD6F1czvb1WilxjMuZfEAJWiaAz5dc48SGw2KwZ2BSNb92YEl2bskoaJxOV6OFPrZZ-x42n0tInmsICLnXLL17WpLfxMi4KlUYG7tHu2zZsYCSI2uuKZ_"
+                  />
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="relative">
+                    <div
+                      class="absolute inset-0 animate-ping rounded-full bg-primary-container opacity-20 size-12"
+                    ></div>
+                    <div
+                      class="size-6 rounded-full bg-primary-container neon-glow-cyan relative z-10"
+                    ></div>
+                  </div>
+                </div>
+                <div
+                  class="absolute bottom-4 left-4 glass-panel px-4 py-2 rounded-lg text-xs font-code-sm border border-white/10"
+                >
+                  COORD: 37.7749° N, 122.4194° W
+                </div>
+              </div>
+              <div class="space-y-6">
+                <h2 class="text-on-surface font-headline-md leading-tight">
+                  Global Node Presence
+                </h2>
+                <p class="text-on-surface-variant font-body-lg">
+                  The Neon Protocol operates across 24 localized edge nodes,
+                  ensuring consistent performance for distributed neural
+                  networks regardless of geographic constraints.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                  <div
+                    class="p-4 rounded-lg bg-surface-container flex items-center gap-3 border border-outline-variant"
+                  >
+                    <div class="size-2 rounded-full bg-green-400"></div>
+                    <span class="text-sm font-medium">EMEA Cluster Active</span>
+                  </div>
+                  <div
+                    class="p-4 rounded-lg bg-surface-container flex items-center gap-3 border border-outline-variant"
+                  >
+                    <div class="size-2 rounded-full bg-green-400"></div>
+                    <span class="text-sm font-medium">APAC Grid Stable</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+        <!-- Footer -->
+        <footer class="glass-panel border-t border-outline-variant mt-auto">
+          <div
+            class="max-w-[1280px] mx-auto px-10 py-12 flex flex-col md:flex-row justify-between items-center gap-8"
+          >
+            <div class="flex items-center gap-4 text-white">
+              <div class="size-6 text-primary-container">
+                <svg
+                  fill="none"
+                  viewbox="0 0 48 48"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6 6H42L36 24L42 42H6L12 24L6 6Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </div>
+              <h2
+                class="text-white text-lg font-bold leading-tight font-headline-md"
+              >
+                NexusSaaS
+              </h2>
+            </div>
+            <div
+              class="flex items-center gap-8 text-on-surface-variant text-sm font-medium"
+            >
+              <a class="hover:text-primary-container transition-colors" href="#"
+                >Privacy</a
+              >
+              <a class="hover:text-primary-container transition-colors" href="#"
+                >Terms</a
+              >
+              <a class="hover:text-primary-container transition-colors" href="#"
+                >Status</a
+              >
+              <a class="hover:text-primary-container transition-colors" href="#"
+                >Contact</a
+              >
+            </div>
+            <div class="flex gap-4">
+              <a
+                class="size-10 rounded-lg flex items-center justify-center border border-outline-variant hover:border-primary-container transition-all"
+                href="#"
+              >
+                <span class="material-symbols-outlined text-on-surface text-xl"
+                  >share</span
+                >
+              </a>
+              <a
+                class="size-10 rounded-lg flex items-center justify-center border border-outline-variant hover:border-primary-container transition-all"
+                href="#"
+              >
+                <span class="material-symbols-outlined text-on-surface text-xl"
+                  >terminal</span
+                >
+              </a>
+            </div>
+          </div>
+          <div class="max-w-[1280px] mx-auto px-10 pb-6 text-center">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-outline">
+              © 2024 NexusSaaS Neon Protocol. All systems nominal.
+            </p>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script>
+      // Micro-interactions for terminal effect
+      const terminalLines = [
+        "> Syncing with global NPU clusters...",
+        "> 0.002ms latency achieved.",
+        "> Sharding quantum databases...",
+        "> Security protocols verified.",
+        "> Universal API ready for uplink.",
+      ];
+
+      let lineIndex = 0;
+      const terminalContainer = document.querySelector(".terminal-scroll");
+
+      function addTerminalLine() {
+        if (!terminalContainer) return;
+        const p = document.createElement("p");
+        p.className = "text-primary-fixed-dim/60";
+        p.innerText = terminalLines[lineIndex % terminalLines.length];
+        terminalContainer.appendChild(p);
+        lineIndex++;
+
+        if (terminalContainer.children.length > 15) {
+          terminalContainer.removeChild(terminalContainer.firstChild);
+        }
+        terminalContainer.scrollTop = terminalContainer.scrollHeight;
+      }
+
+      setInterval(addTerminalLine, 3000);
+
+      // Subtle glow hover effect
+      document.querySelectorAll(".glass-panel").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", `${x}px`);
+          card.style.setProperty("--mouse-y", `${y}px`);
+        });
+      });
+    </script>
+  </body>
+</html>

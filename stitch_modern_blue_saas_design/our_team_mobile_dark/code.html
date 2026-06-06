@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Team - NEXUS_SAAS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ffb4ab",
+                        "surface-container": "#1e2020",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-tertiary-container": "#605e69",
+                        "secondary-container": "#d05bff",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-bright": "#38393a",
+                        "primary-container": "#00f2ff",
+                        "tertiary": "#f9f6ff",
+                        "outline": "#849495",
+                        "on-secondary-container": "#480063",
+                        "background": "#121414",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#e4e1ed",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#302f39",
+                        "on-secondary-fixed": "#320046",
+                        "on-tertiary-fixed": "#1b1b23",
+                        "primary-fixed": "#74f5ff",
+                        "surface-container-highest": "#333535",
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-background": "#e2e2e2",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-primary-container": "#006a71",
+                        "outline-variant": "#3a494b",
+                        "secondary-fixed-dim": "#ecb1ff",
+                        "tertiary-fixed-dim": "#c8c5d1",
+                        "surface-variant": "#333535",
+                        "primary": "#e1fdff",
+                        "surface-container-high": "#282a2b",
+                        "surface": "#121414",
+                        "tertiary-container": "#dcd9e5",
+                        "on-secondary-fixed-variant": "#75009e",
+                        "on-secondary": "#520070",
+                        "inverse-on-surface": "#2f3131",
+                        "surface-dim": "#121414",
+                        "secondary-fixed": "#f9d8ff",
+                        "inverse-primary": "#00696f",
+                        "on-primary": "#00363a",
+                        "on-surface": "#e2e2e2",
+                        "surface-container-low": "#1a1c1c",
+                        "secondary": "#ecb1ff",
+                        "on-error": "#690005",
+                        "surface-tint": "#00dbe7",
+                        "on-surface-variant": "#b9cacb",
+                        "on-primary-fixed": "#002022",
+                        "on-tertiary-fixed-variant": "#47464f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "8px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "margin": "32px",
+                        "md": "24px",
+                        "xl": "80px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Space Grotesk"],
+                        "label-caps": ["Space Mono"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "code-sm": ["Space Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code-sm": ["13px", { "lineHeight": "1.4", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            background-image: linear-gradient(rgba(0, 242, 255, 0.02) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 242, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .glass-panel {
+            background: rgba(10, 10, 18, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid;
+            border-image: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,242,255,0.4) 100%) 1;
+        }
+
+        .neon-border {
+            position: relative;
+        }
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,242,255,0.4) 100%);
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        .neon-hover:hover {
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+            border-color: theme('colors.primary-container');
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+        
+        /* Drawer animation */
+        #nav-drawer {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        #nav-drawer.open {
+            transform: translateX(0);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-[0_0_20px_rgba(0,242,255,0.15)] flex justify-between items-center px-gutter py-4 max-w-full">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary-container text-2xl" data-icon="terminal">terminal</span>
+<span class="font-display-lg text-display-lg tracking-tighter text-primary-container drop-shadow-[0_0_10px_rgba(0,242,255,0.5)]">NEXUS_SAAS</span>
+</div>
+<button class="text-primary-container hover:text-primary-container hover:bg-primary-container/10 transition-all duration-300 p-2 rounded-lg" id="menu-btn">
+<span class="material-symbols-outlined text-2xl" data-icon="menu">menu</span>
+</button>
+</header>
+<!-- NavigationDrawer (Hidden by default, toggled via JS) -->
+<div class="fixed top-0 left-0 h-full w-80 bg-surface-container-lowest/90 backdrop-blur-2xl border-r border-white/20 shadow-[10px_0_30px_rgba(0,0,0,0.5)] z-[60] flex flex-col pt-xl" id="nav-drawer">
+<div class="px-6 py-4 mb-4">
+<h2 class="font-display-lg text-display-lg-mobile text-primary-container">SYSTEM_MENU</h2>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span class="font-label-caps text-label-caps">Services</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span class="font-label-caps text-label-caps">Solutions</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<span class="font-label-caps text-label-caps">About Us</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="font-label-caps text-label-caps">Our Vision</span>
+</a>
+<a class="flex items-center gap-md bg-primary-container/20 text-primary-container border-l-4 border-primary-container px-6 py-4 translate-x-2 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-caps text-label-caps font-bold">Team</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-caps text-label-caps">Case Studies</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-label-caps text-label-caps">Testimonials</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-6 py-4 hover:bg-white/5 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+<span class="font-label-caps text-label-caps">Contact</span>
+</a>
+</nav>
+<button class="absolute top-4 right-4 text-on-surface-variant hover:text-primary-container p-2" id="close-drawer-btn">
+<span class="material-symbols-outlined text-2xl" data-icon="close">close</span>
+</button>
+</div>
+<!-- Drawer Overlay -->
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[55] hidden" id="drawer-overlay"></div>
+<!-- Main Content Canvas -->
+<main class="flex-1 pt-xl pb-xl px-gutter md:px-margin max-w-7xl mx-auto w-full mt-16">
+<!-- Header Section -->
+<section class="mb-xl text-center md:text-left">
+<div class="inline-block px-sm py-xs bg-primary-container/15 text-primary-container font-label-caps text-label-caps rounded mb-md border border-primary-container/30">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="hub">hub</span>
+                    NEXUS_CORE_OPERATIVES
+                </span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary-container text-glow mb-4">Meet The Grid</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl md:ml-0 mx-auto">
+                Architects of the neural net. Specialists in glassmorphic interfaces, quantum security, and high-frequency data structures.
+            </p>
+</section>
+<!-- Team Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Profile Card 1 -->
+<div class="glass-panel rounded-xl p-md flex flex-col items-center neon-hover transition-all duration-300 group">
+<div class="relative w-32 h-32 mb-6 rounded-full p-1 bg-gradient-to-br from-white/20 to-primary-container/40">
+<img alt="Profile image" class="w-full h-full object-cover rounded-full filter grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A futuristic portrait of a male tech professional looking slightly off-camera. The lighting is high-contrast cyberpunk, with dramatic deep space blacks and bright cyan edge lighting on his face and shoulders. He is set against a dark void-like background. The overall aesthetic is serious, professional, and heavily leaning into a high-tech glassmorphism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMqvx4IrVEzMwj_FFpmL6TZXaKlmxnG1RwYHKNI2oMJQhNFT8W4xHVI6dEB61vjAoNOmw90v1vNIJ6rSpS5AkULyhIG1EdHumLx9qwZ-bXxmhGSOlN5mosnTmD99KYPM1l6sLzxUzEGTK1CZvh-gBLG90CvlbfzlKFUT4zUKU0nmQZOUSNQgyJeU7TZQIpWOq8nZmoGfbvGg4BQYrHdRIpWjOz8ghQsJ0JINqv2_xPuKp-jNspnmzR_UYypnVvzcvzDB8eL_KzwO1q"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-primary-container rounded-full border-2 border-surface animate-pulse shadow-[0_0_10px_rgba(0,242,255,0.8)]"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-inverse-surface mb-1">Elias Vance</h3>
+<p class="font-code-sm text-code-sm text-primary-container mb-4">Chief Architect</p>
+<div class="w-full h-px bg-gradient-to-r from-transparent via-outline-variant to-transparent mb-4"></div>
+<div class="flex gap-4">
+<a class="w-10 h-10 flex items-center justify-center rounded bg-surface-container-highest border border-white/10 hover:border-primary-container hover:bg-primary-container/10 text-on-surface-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded bg-surface-container-highest border border-white/10 hover:border-primary-container hover:bg-primary-container/10 text-on-surface-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded bg-surface-container-highest border border-white/10 hover:border-primary-container hover:bg-primary-container/10 text-on-surface-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</a>
+</div>
+</div>
+<!-- Profile Card 2 -->
+<div class="glass-panel rounded-xl p-md flex flex-col items-center neon-hover transition-all duration-300 group">
+<div class="relative w-32 h-32 mb-6 rounded-full p-1 bg-gradient-to-br from-white/20 to-primary-container/40">
+<img alt="Profile image" class="w-full h-full object-cover rounded-full filter grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A close-up futuristic portrait of a female software developer. Her features are illuminated by a soft, neon cyan glow from below, suggesting she is looking at an advanced interactive terminal. The background is a deep, immersive dark workspace typical of a cyberpunk aesthetic. The image conveys high intelligence and intense focus within a high-tech glassmorphism environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcYjgS_My_Ga80Ih6LvfewHUBcD4YgETKpUmciV3tVOyRAssNLe9w8GK7Zr_ECHDsTmw3Z_wwIF221lWSFTKJreeJ7CcQbLwfH4hwBoC1tpOkLzEKdIP0cyDxLhqAGsLP9K4kCwyyX_VuJvc-cbRZEmUKzYExtB_lIa5S7TGanVdLQ3u-UGrGuvPfYXHKX10SNHx2cpS0QarmifWax9hdQl8rPAmPgvRcT1PLGZttI8LBauFo46LmMPE21q79z41nmkHNF8hkZUr7W"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-primary-container rounded-full border-2 border-surface animate-pulse shadow-[0_0_10px_rgba(0,242,255,0.8)]"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-inverse-surface mb-1">Dr. Aris Thorne</h3>
+<p class="font-code-sm text-code-sm text-primary-container mb-4">Neural Lead</p>
+<div class="w-full h-px bg-gradient-to-r from-transparent via-outline-variant to-transparent mb-4"></div>
+<div class="flex gap-4">
+<a class="w-10 h-10 flex items-center justify-center rounded bg-surface-container-highest border border-white/10 hover:border-primary-container hover:bg-primary-container/10 text-on-surface-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded bg-surface-container-highest border border-white/10 hover:border-primary-container hover:bg-primary-container/10 text-on-surface-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="data_object">data_object</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded bg-surface-container-highest border border-white/10 hover:border-primary-container hover:bg-primary-container/10 text-on-surface-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</a>
+</div>
+</div>
+<!-- Profile Card 3 -->
+<div class="glass-panel rounded-xl p-md flex flex-col items-center neon-hover transition-all duration-300 group">
+<div class="relative w-32 h-32 mb-6 rounded-full p-1 bg-gradient-to-br from-white/20 to-primary-container/40">
+<img alt="Profile image" class="w-full h-full object-cover rounded-full filter grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A stark, high-contrast portrait of a male cyber-security expert. He is positioned against a very dark, nearly pitch-black void. Sharp, angular lighting catches one side of his face with a pale, icy blue-white neon hue. The mood is intense, authoritative, and slightly ominous, fitting perfectly within a sleek, glassmorphic cyberpunk visual design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVULFuf7Own713OnTSc02tam4fSAG9OZTKlyCMu_fn3EOuH-36oYDNkAQPQotfoHfP1wotowFS94yTiTJNi_dxXAJtFwRNKpPX7_qjshOdq1r_jMRvjoOl_F2TM3Fwiqs8iC7E-JscCKldVgTIOA0IzEPqXBkbD_7vLp3wME3IixLmyyyON18kQHuKtiaCnKrG296w59fIZZ8WCVyUuSiY4rV2KPVJUv6gDJ8X8DqLo4DwTAAYXbBJmq8tVXqKQMvtcVYgmHkKjBCI"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-primary-container rounded-full border-2 border-surface animate-pulse shadow-[0_0_10px_rgba(0,242,255,0.8)]"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-inverse-surface mb-1">Kaelen Voss</h3>
+<p class="font-code-sm text-code-sm text-primary-container mb-4">Security Director</p>
+<div class="w-full h-px bg-gradient-to-r from-transparent via-outline-variant to-transparent mb-4"></div>
+<div class="flex gap-4">
+<a class="w-10 h-10 flex items-center justify-center rounded bg-surface-container-highest border border-white/10 hover:border-primary-container hover:bg-primary-container/10 text-on-surface-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded bg-surface-container-highest border border-white/10 hover:border-primary-container hover:bg-primary-container/10 text-on-surface-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded bg-surface-container-highest border border-white/10 hover:border-primary-container hover:bg-primary-container/10 text-on-surface-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-gutter border-t border-outline-variant bg-surface-container-lowest grid grid-cols-1 md:grid-cols-4 gap-md max-w-7xl mx-auto mt-auto">
+<div class="col-span-1 md:col-span-4 mb-4">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary-container">NEXUS_SAAS</span>
+</div>
+<div class="col-span-1 md:col-span-4 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="font-code-sm text-code-sm text-on-surface-variant">© 2024 NEXUS_SAAS // NEURAL_NET_READY</span>
+<div class="flex gap-md">
+<a class="font-code-sm text-code-sm text-on-tertiary-container hover:text-primary transition-colors hover:brightness-125" href="#">Privacy Protocol</a>
+<a class="font-code-sm text-code-sm text-on-tertiary-container hover:text-primary transition-colors hover:brightness-125" href="#">Security Core</a>
+<a class="font-code-sm text-code-sm text-on-tertiary-container hover:text-primary transition-colors hover:brightness-125" href="#">Terminal Access</a>
+<a class="font-code-sm text-code-sm text-on-tertiary-container hover:text-primary transition-colors hover:brightness-125" href="#">Status</a>
+</div>
+</div>
+</footer>
+<script>
+        // Drawer toggle logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-drawer-btn');
+        const drawer = document.getElementById('nav-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+
+        function toggleDrawer() {
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleDrawer);
+        closeBtn.addEventListener('click', toggleDrawer);
+        overlay.addEventListener('click', toggleDrawer);
+    </script>
+</body></html>

@@ -26,7 +26,7 @@ export function Providers({ children, messages, locale }: ProvidersProps) {
   );
 
   return (
-    <SessionProvider>
+    // <SessionProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
           <NextIntlClientProvider messages={messages} locale={locale}>
@@ -34,6 +34,6 @@ export function Providers({ children, messages, locale }: ProvidersProps) {
           </NextIntlClientProvider>
         </ThemeProvider>
       </QueryClientProvider>
-    </SessionProvider>
+    // </SessionProvider>
   );
 }

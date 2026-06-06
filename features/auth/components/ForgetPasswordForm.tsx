@@ -44,7 +44,7 @@ export function ForgetPasswordForm() {
     
     try {
       const api = USE_MOCK_AUTH ? mockAuthApi : authApi;
-      const response = await api.forgotPassword(values.email);
+      const response = await api.forgotPassword({ email: values.email! });
       setSuccess(response.message || 'Password reset email sent. Please check your inbox.');
     } catch (err: any) {
       setError(err.message || 'Failed to send reset email. Please try again.');

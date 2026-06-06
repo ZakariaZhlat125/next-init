@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meet The Grid | NexusSaaS Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(26, 28, 28, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,242,255,0.4) 100%) 1;
+        }
+        .neon-glow {
+            text-shadow: 0 0 8px rgba(0, 242, 255, 0.8);
+        }
+        .hazard-pattern {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0, 242, 255, 0.05),
+                rgba(0, 242, 255, 0.05) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.02) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .status-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .operative-card:hover .portrait-ring {
+            transform: rotate(180deg);
+            border-color: #00f2ff;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+        .portrait-ring {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#1a1c1c",
+                      "on-surface": "#e2e2e2",
+                      "outline": "#849495",
+                      "tertiary-fixed-dim": "#c8c5d1",
+                      "primary-container": "#00f2ff",
+                      "primary": "#e1fdff",
+                      "surface-variant": "#333535",
+                      "secondary-container": "#d05bff",
+                      "primary-fixed": "#74f5ff",
+                      "on-primary": "#00363a",
+                      "on-primary-container": "#006a71",
+                      "secondary": "#ecb1ff",
+                      "on-secondary-container": "#480063",
+                      "outline-variant": "#3a494b",
+                      "surface-container-lowest": "#0c0f0f",
+                      "surface-dim": "#121414",
+                      "secondary-fixed": "#f9d8ff",
+                      "background": "#121414",
+                      "surface-container-high": "#282a2b",
+                      "primary-fixed-dim": "#00dbe7",
+                      "surface": "#121414",
+                      "on-surface-variant": "#b9cacb",
+                      "surface-container": "#1e2020",
+              },
+              "spacing": {
+                      "base": "8px",
+                      "xs": "4px",
+                      "margin": "32px",
+                      "xl": "80px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "code-sm": ["Space Mono"],
+                      "body-md": ["Hanken Grotesk"],
+                      "label-caps": ["Space Mono"],
+                      "headline-md": ["Space Grotesk"],
+                      "display-lg": ["Space Grotesk"]
+              },
+              "fontSize": {
+                      "code-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin py-base max-w-screen-2xl mx-auto bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/20">
+<div class="font-display-lg text-headline-md md:text-display-lg font-bold tracking-tighter text-primary-container drop-shadow-[0_0_8px_rgba(0,242,255,0.8)]">
+            NexusSaaS
+        </div>
+<nav class="hidden md:flex gap-md items-center">
+<a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary-container transition-colors" href="#">Services</a>
+<a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary-container transition-colors" href="#">Solutions</a>
+<a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary-container transition-colors" href="#">Vision</a>
+<a class="font-label-caps text-label-caps text-primary-container border-b-2 border-primary-container pb-1" href="#">Team</a>
+<a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary-container transition-colors" href="#">Case Studies</a>
+</nav>
+<button class="bg-primary-container text-on-primary px-md py-xs font-label-caps text-label-caps rounded-xs hover:shadow-[0_0_12px_rgba(0,242,255,0.6)] transition-all active:scale-95">
+            Contact
+        </button>
+</header>
+<main class="pt-xl grid-bg min-h-screen">
+<!-- Hero Section -->
+<section class="px-margin pt-xl pb-lg text-center relative overflow-hidden">
+<div class="max-w-3xl mx-auto">
+<span class="font-label-caps text-label-caps text-primary-container tracking-[0.3em] uppercase mb-base block">Protocol Layer 01</span>
+<h1 class="font-display-lg text-display-lg md:text-[80px] font-bold text-primary-container neon-glow mb-md leading-none">
+                    Meet The Grid
+                </h1>
+<p class="font-body-md text-body-lg text-on-surface-variant max-w-xl mx-auto">
+                    The core neural network driving the future of decentralized SaaS. Architecting the next generation of protocol-led security and efficiency.
+                </p>
+</div>
+<!-- Decorative Hazard Bar -->
+<div class="h-base w-full hazard-pattern mt-lg opacity-40"></div>
+</section>
+<!-- Operatives Grid -->
+<section class="px-margin pb-xl max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Operative 01 -->
+<div class="operative-card glass-card p-md relative overflow-hidden group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-primary-container mb-xs">OPERATIVE_ID</span>
+<span class="font-code-sm text-code-sm text-on-surface/60">#PX-001-ALPHA</span>
+</div>
+<div class="flex items-center gap-xs bg-primary-container/10 px-sm py-xs border border-primary-container/20">
+<div class="w-2 h-2 rounded-full bg-primary-container status-pulse"></div>
+<span class="font-label-caps text-label-caps text-primary-container">ACTIVE</span>
+</div>
+</div>
+<div class="flex flex-col items-center text-center py-md">
+<div class="relative mb-md">
+<div class="portrait-ring absolute -inset-4 border-2 border-dashed border-primary-container/30 rounded-full"></div>
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-primary-container shadow-[0_0_15px_rgba(0,242,255,0.3)]">
+<img alt="Core Operative" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A high-detail portrait of a futuristic tech leader with sharp facial features, set against a dark cyan digital backdrop. The lighting is dramatic and cinematic, with neon cyan highlights reflecting off their skin and high-tech minimalist eyewear. The mood is focused and visionary, embodying a cyberpunk aesthetic with subtle data overlays in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXHxocYF9mSlW-mo8LWAeLSf0tA098eWhSHGA4fJ9XjdXAaJ9SqX-aX3QqDooYieU1T6SvXJU-uEoXozjvtxLZesHvwfilVn2yOgqxXTZHU3omjKKgv8jKbvWTynMe9DRfSy269YCl9HVf4Qq2L6oEuArCehTS3cTMT8SMbzwaOMiG_PlChAj_UQnFHw-Yt46-HeEn2RPV-6hhDd06blkDtAMfnp57HKJm-U60mfyJsq-3qoDrXPXN5Srim1ZJITG5FkC6HqpFXsLN"/>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary-container mb-xs">Vance Sterling</h3>
+<p class="font-label-caps text-label-caps text-secondary mb-md tracking-widest">CHIEF ARCHITECT</p>
+<p class="font-body-md text-on-surface-variant px-sm">Specializing in hyper-scale protocol orchestration and neural security layers.</p>
+</div>
+<!-- Holographic Stats Footer -->
+<div class="mt-md pt-md border-t border-white/10 grid grid-cols-2 gap-sm">
+<div class="bg-white/5 p-sm">
+<span class="font-label-caps text-[10px] text-on-surface/40 block">UPTIME</span>
+<span class="font-code-sm text-code-sm text-primary-container">99.998%</span>
+</div>
+<div class="bg-white/5 p-sm">
+<span class="font-label-caps text-[10px] text-on-surface/40 block">LATENCY</span>
+<span class="font-code-sm text-code-sm text-primary-container">1.2ms</span>
+</div>
+</div>
+</div>
+<!-- Operative 02 -->
+<div class="operative-card glass-card p-md relative overflow-hidden group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-primary-container mb-xs">OPERATIVE_ID</span>
+<span class="font-code-sm text-code-sm text-on-surface/60">#PX-042-SIGMA</span>
+</div>
+<div class="flex items-center gap-xs bg-secondary/10 px-sm py-xs border border-secondary/20">
+<div class="w-2 h-2 rounded-full bg-secondary status-pulse"></div>
+<span class="font-label-caps text-label-caps text-secondary">SYNCING</span>
+</div>
+</div>
+<div class="flex flex-col items-center text-center py-md">
+<div class="relative mb-md">
+<div class="portrait-ring absolute -inset-4 border-2 border-dashed border-secondary/30 rounded-full"></div>
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-secondary shadow-[0_0_15px_rgba(236,177,255,0.3)]">
+<img alt="Core Operative" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A cinematic portrait of a female technological strategist with a confident expression, illuminated by soft violet and neon blue light. She wears a sleek metallic tactical collar. The background is a blurred dark laboratory with glowing data terminals and holographic UI elements, creating a sophisticated and high-performance atmosphere in a cyberpunk world." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDv7JD7yYKmHS9RLzyqydLR4rpbMy7PoXqUVEbwvlrj3zZsNUqYqlSTl_gmPrCCfFe5SAkZNnI2m_Oxf6PAssEStM659-n9uPy-UKpAPT7SHrruejBezzro8-o6mFIVJ_JE0_XIZsu3F2LP4yodriHkeWK-BjK0ugK5-3LXrxuIhBeWU8qgiYbVFUBpB_z8nZvSdb5YYn7cjNm6NlNdr4jrszAFG5wFozhQkzRyskO_VHge2FY2sbCv3cTG5Rar0kpw1Hyn6H2V9R7"/>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary-container mb-xs">Elena V0</h3>
+<p class="font-label-caps text-label-caps text-secondary mb-md tracking-widest">DATA COMMANDER</p>
+<p class="font-body-md text-on-surface-variant px-sm">Leading the predictive analytics wing and multi-chain data synchronization protocols.</p>
+</div>
+<div class="mt-md pt-md border-t border-white/10 grid grid-cols-2 gap-sm">
+<div class="bg-white/5 p-sm">
+<span class="font-label-caps text-[10px] text-on-surface/40 block">THROUGHPUT</span>
+<span class="font-code-sm text-code-sm text-primary-container">4.2 PB/s</span>
+</div>
+<div class="bg-white/5 p-sm">
+<span class="font-label-caps text-[10px] text-on-surface/40 block">ENTROPY</span>
+<span class="font-code-sm text-code-sm text-primary-container">MINIMAL</span>
+</div>
+</div>
+</div>
+<!-- Operative 03 -->
+<div class="operative-card glass-card p-md relative overflow-hidden group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-primary-container mb-xs">OPERATIVE_ID</span>
+<span class="font-code-sm text-code-sm text-on-surface/60">#PX-777-KINETIC</span>
+</div>
+<div class="flex items-center gap-xs bg-primary-container/10 px-sm py-xs border border-primary-container/20">
+<div class="w-2 h-2 rounded-full bg-primary-container status-pulse"></div>
+<span class="font-label-caps text-label-caps text-primary-container">ACTIVE</span>
+</div>
+</div>
+<div class="flex flex-col items-center text-center py-md">
+<div class="relative mb-md">
+<div class="portrait-ring absolute -inset-4 border-2 border-dashed border-primary-container/30 rounded-full"></div>
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-primary-container shadow-[0_0_15px_rgba(0,242,255,0.3)]">
+<img alt="Core Operative" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A portrait of a male cybernetic engineer with short hair and a determined gaze. His face is partially lit by a bright cyan glow from an off-screen interface. The background features complex wiring and floating particles of light in a dark, high-contrast industrial setting. The overall style is gritty yet polished cyberpunk with a neon aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRi_jixdiSPzPxiclgwhMtcWxyVGuMn_3UHrWufpRh-7bUByLJXCreWyIyRxQnPFsTLwe8hpkRx-Iq0TcPZm0p2_WmGlENQu72sAt3DQLxUeBl1awB_MWIE1lRJcbOMEi1oSDDqAWnqCYbHPm-LSMIE-xBBNyU2t-dIoiQe71BZA_yu1a6NouV-wGvTXTEcTsPvrnY_QQ54sYRhwN0vw0Im1zhzO2TvnzGFH4c8NUONQZsJcm1sDnPUJrwn_szAzDWum0DAu1S1Yaq"/>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary-container mb-xs">Kaelen Voss</h3>
+<p class="font-label-caps text-label-caps text-secondary mb-md tracking-widest">NETWORK DEFENDER</p>
+<p class="font-body-md text-on-surface-variant px-sm">Managing active threat mitigation and hardened infrastructure encryption cycles.</p>
+</div>
+<div class="mt-md pt-md border-t border-white/10 grid grid-cols-2 gap-sm">
+<div class="bg-white/5 p-sm">
+<span class="font-label-caps text-[10px] text-on-surface/40 block">THREATS</span>
+<span class="font-code-sm text-code-sm text-primary-container">ZERO</span>
+</div>
+<div class="bg-white/5 p-sm">
+<span class="font-label-caps text-[10px] text-on-surface/40 block">ENCRYPTION</span>
+<span class="font-code-sm text-code-sm text-primary-container">RSA-8192</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Stats Section -->
+<section class="px-margin pb-xl max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter h-auto md:h-[400px]">
+<div class="md:col-span-2 glass-card p-lg flex flex-col justify-center">
+<span class="material-symbols-outlined text-primary-container text-[48px] mb-base" data-icon="cloud_sync" data-weight="fill">cloud_sync</span>
+<h2 class="font-headline-md text-headline-md text-primary mb-sm">The Network Core</h2>
+<p class="font-body-md text-on-surface-variant">Our team operates across 12 distributed nodes globally, maintaining a constant presence in the digital void to ensure your SaaS protocol never sleeps.</p>
+</div>
+<div class="md:col-span-1 glass-card p-lg border-l-4 border-l-primary-container flex flex-col justify-end">
+<span class="font-display-lg text-[64px] font-bold text-primary-container neon-glow leading-none">24/7</span>
+<span class="font-label-caps text-label-caps text-secondary-fixed mt-base">PROTOCOL MONITORING</span>
+</div>
+<div class="md:col-span-1 glass-card p-lg bg-primary-container/5 flex flex-col justify-end overflow-hidden relative">
+<div class="absolute top-0 right-0 p-base opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="security" data-weight="fill">security</span>
+</div>
+<span class="font-display-lg text-[64px] font-bold text-primary-container neon-glow leading-none">0</span>
+<span class="font-label-caps text-label-caps text-secondary-fixed mt-base">BREACH INCIDENTS</span>
+</div>
+</div>
+</section>
+<!-- Join the Grid CTA -->
+<section class="px-margin pb-xl">
+<div class="max-w-4xl mx-auto glass-card p-xl text-center relative overflow-hidden">
+<div class="absolute -top-12 -left-12 w-32 h-32 bg-primary-container/10 blur-[60px] rounded-full"></div>
+<div class="absolute -bottom-12 -right-12 w-32 h-32 bg-secondary/10 blur-[60px] rounded-full"></div>
+<h2 class="font-headline-md text-display-lg text-primary-container mb-md">Ready to Interface?</h2>
+<p class="font-body-md text-body-lg text-on-surface-variant mb-lg max-w-2xl mx-auto">
+                    We are always looking for high-capacity operatives to join the Nexus Protocol. If you possess elite-tier logic, architecturally sound code, and a drive for the futuristic, we want you.
+                </p>
+<div class="flex flex-col md:flex-row gap-md justify-center">
+<button class="bg-primary-container text-on-primary font-label-caps text-label-caps px-xl py-base rounded-xs hover:shadow-[0_0_20px_rgba(0,242,255,0.8)] transition-all">
+                        View Open Terminals
+                    </button>
+<button class="border border-primary-container text-primary-container font-label-caps text-label-caps px-xl py-base rounded-xs hover:bg-primary-container/10 transition-all">
+                        Request Credentials
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin grid grid-cols-1 md:grid-cols-4 gap-gutter bg-surface-container-lowest border-t border-white/10">
+<div class="md:col-span-1 flex flex-col gap-base">
+<div class="font-headline-md text-headline-md font-bold text-secondary">NexusSaaS</div>
+<p class="font-body-md text-on-surface-variant max-w-xs">
+                Next-generation protocol management for the high-tech digital era. Built on the edge of the future.
+            </p>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim">PROTOCOL</span>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container hover:translate-x-1 transition-all" href="#">Network Layer</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container hover:translate-x-1 transition-all" href="#">Security Grid</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container hover:translate-x-1 transition-all" href="#">API Access</a>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim">RESOURCES</span>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container hover:translate-x-1 transition-all" href="#">Documentation</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container hover:translate-x-1 transition-all" href="#">Case Studies</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container hover:translate-x-1 transition-all" href="#">Careers</a>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim">LEGAL</span>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container hover:translate-x-1 transition-all" href="#">Privacy</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container hover:translate-x-1 transition-all" href="#">Terms</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container hover:translate-x-1 transition-all" href="#">Security</a>
+</div>
+<div class="md:col-span-4 mt-xl pt-md border-t border-white/5 flex justify-between items-center flex-wrap gap-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">© 2024 NexusSaaS Protocol. All rights reserved.</span>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary-container cursor-pointer" data-icon="terminal">terminal</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary-container cursor-pointer" data-icon="hub">hub</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary-container cursor-pointer" data-icon="lan">lan</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Mouse tracking glow effect on cards
+        document.querySelectorAll('.operative-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                card.style.background = `radial-gradient(400px circle at ${x}px ${y}px, rgba(0, 242, 255, 0.05), transparent 40%)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.background = 'rgba(26, 28, 28, 0.6)';
+            });
+        });
+    </script>
+</body></html>

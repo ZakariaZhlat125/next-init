@@ -1,79 +1,100 @@
 export const themeTokens = {
-  light: {
-    primary: '#2563eb',
-    primaryHover: '#1d4ed8',
-    primarySoft: '#dbeafe',
-    secondary: '#f1f5f9',
-    success: '#059669',
-    warning: '#d97706',
-    danger: '#dc2626',
-    info: '#0284c7',
-    surface: '#ffffff',
-    surfaceMuted: '#f1f5f9',
-    surfaceHover: '#eef2ff',
-    background: '#f8fafc',
-    text: '#0f172a',
-    textSecondary: '#475569',
-    textMuted: '#64748b',
-    border: '#e2e8f0',
-    borderStrong: '#cbd5e1',
-    shadowLight: 'rgba(255, 255, 255, 0.9)',
-    shadowDark: 'rgba(15, 23, 42, 0.10)',
-    focusRing: 'rgba(37, 99, 235, 0.28)',
-  },
-  dark: {
-    primary: '#60a5fa',
-    primaryHover: '#3b82f6',
-    primarySoft: 'rgba(96, 165, 250, 0.16)',
-    secondary: '#1e293b',
-    success: '#10b981',
-    warning: '#f59e0b',
-    danger: '#f87171',
-    info: '#38bdf8',
-    surface: '#111827',
-    surfaceMuted: '#1e293b',
-    surfaceHover: '#1d4ed8',
-    background: '#0b1220',
-    text: '#f8fafc',
-    textSecondary: '#cbd5e1',
-    textMuted: '#94a3b8',
-    border: '#243244',
-    borderStrong: '#334155',
-    shadowLight: 'rgba(217, 221, 228, 0.12)',
-    shadowDark: 'rgba(2, 6, 23, 0.65)',
-    focusRing: 'rgba(96, 165, 250, 0.35)',
-  },
+  // Neon Protocol - Primary (Cyan)
+  primary: '#00f2ff',
+  primaryLight: '#e1fdff',
+  primaryDim: '#00dbe7',
+  primaryFixed: '#74f5ff',
+  onPrimary: '#00363a',
+  onPrimaryContainer: '#006a71',
+  inversePrimary: '#00696f',
+
+  // Neon Protocol - Secondary (Purple)
+  secondary: '#ecb1ff',
+  secondaryContainer: '#d05bff',
+  secondaryFixed: '#f9d8ff',
+  secondaryFixedDim: '#ecb1ff',
+  onSecondary: '#520070',
+  onSecondaryContainer: '#480063',
+
+  // Neon Protocol - Tertiary
+  tertiary: '#f9f6ff',
+  tertiaryContainer: '#dcd9e5',
+  onTertiary: '#302f39',
+  onTertiaryContainer: '#605e69',
+
+  // Neon Protocol - Surfaces
+  surface: '#121414',
+  surfaceDim: '#121414',
+  surfaceBright: '#38393a',
+  surfaceContainerLowest: '#0c0f0f',
+  surfaceContainerLow: '#1a1c1c',
+  surfaceContainer: '#1e2020',
+  surfaceContainerHigh: '#282a2b',
+  surfaceContainerHighest: '#333535',
+  surfaceTint: '#00dbe7',
+  surfaceVariant: '#333535',
+
+  // Neon Protocol - On Surface
+  onSurface: '#e2e2e2',
+  onSurfaceVariant: '#b9cacb',
+  inverseSurface: '#e2e2e2',
+  inverseOnSurface: '#2f3131',
+
+  // Neon Protocol - Background
+  background: '#121414',
+  onBackground: '#e2e2e2',
+
+  // Neon Protocol - Outline
+  outline: '#849495',
+  outlineVariant: '#3a494b',
+
+  // Neon Protocol - Error
+  error: '#ffb4ab',
+  errorContainer: '#93000a',
+  onError: '#690005',
+  onErrorContainer: '#ffdad6',
+
+  // Functional colors
+  success: '#10b981',
+  warning: '#d97706',
+  info: '#00dbe7',
+
+  // Text
+  text: '#e2e2e2',
+  textSecondary: '#b9cacb',
+  textMuted: '#849495',
+
+  // Shadows - Neon Glow
+  shadowLight: '0px 0px 8px rgba(0, 242, 255, 0.15)',
+  shadowNeon: '0px 0px 20px rgba(0, 242, 255, 0.3)',
+  shadowSecondary: '0px 0px 20px rgba(224, 91, 255, 0.2)',
+  focusRing: 'rgba(0, 242, 255, 0.35)',
 };
 
 export const spacing = {
-  xs: '0.25rem',
-  sm: '0.5rem',
-  md: '1rem',
-  lg: '1.5rem',
-  xl: '2rem',
-  '2xl': '3rem',
+  xs: '4px',
+  sm: '12px',
+  md: '24px',
+  lg: '48px',
+  xl: '80px',
+  gutter: '24px',
+  margin: '32px',
 };
 
 export const borderRadius = {
-  sm: '0.375rem',
-  md: '0.5rem',
-  lg: '0.75rem',
-  xl: '1rem',
+  xs: '0.25rem',
+  sm: '0.5rem',
+  md: '0.75rem',
+  lg: '1rem',
+  xl: '1.5rem',
   full: '9999px',
 };
 
-export const neumorphicShadows = {
-  light: {
-    default: '8px 8px 16px #C5C5C5, -8px -8px 16px #FFFFFF',
-    hover: '12px 12px 20px #C5C5C5, -12px -12px 20px #FFFFFF',
-    pressed: 'inset 6px 6px 12px #C5C5C5, inset -6px -6px 12px #FFFFFF',
-  },
-  dark: {
-    default: '8px 8px 16px #0A0A0A, -8px -8px 16px #2A2A2A',
-    hover: '12px 12px 20px #0A0A0A, -12px -12px 20px #2A2A2A',
-    pressed: 'inset 6px 6px 12px #0A0A0A, inset -6px -6px 12px #2A2A2A',
-  },
+export const neonShadows = {
+  sm: '0px 0px 8px rgba(0, 242, 255, 0.15)',
+  default: '0px 0px 20px rgba(0, 242, 255, 0.3)',
+  lg: '0px 0px 32px rgba(0, 242, 255, 0.4)',
+  secondary: '0px 0px 20px rgba(224, 91, 255, 0.2)',
 };
 
-export type ThemeMode = 'light' | 'dark';
-export type ThemeTokens = typeof themeTokens.light;
+export type ThemeTokens = typeof themeTokens;
